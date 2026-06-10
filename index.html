@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar de Tráfego - Aeroporto Inteligente v2.0</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎛️ Painel de Operações Arquiteturais</h1>
+
+    <div class="cenario">
+        <div class="pista">
+            <div id="aviao" class="aviao-container">✈️</div>
+        </div>
+    </div>
+
+    <div class="grid-controles">
+        
+        <div class="card-painel">
+            <h3>✈️ Divisão Comercial (Taxa: R$ 50 por Pax)</h3>
+            <div class="presets">
+                <button class="btn-preset" onclick="setPreset('comercial', 'ATR-72', 68)">ATR-72 (68 pax)</button>
+                <button class="btn-preset" onclick="setPreset('comercial', 'Boeing 737', 180)">B737 (180 pax)</button>
+            </div>
+            <div class="inputs-group">
+                <input type="text" id="codComercial" value="AZUL-1024" placeholder="Cód. Voo">
+                <input type="number" id="paxComercial" value="150" placeholder="Passageiros">
+            </div>
+            <button class="btn-comercial" onclick="operarComercial()">🛫 Autorizar Decolagem</button>
+        </div>
+
+        <div class="card-painel">
+            <h3>🚛 Divisão de Cargas (Taxa: R$ 120 por Ton)</h3>
+            <div class="presets">
+                <button class="btn-preset" onclick="setPreset('carga', 'KC-390', 26)">KC-390 (26t)</button>
+                <button class="btn-preset" onclick="setPreset('carga', 'Beluga XL', 505)">Beluga (505t)</button>
+            </div>
+            <div class="inputs-group">
+                <input type="text" id="codCarga" value="CARGO-99" placeholder="Cód. Voo">
+                <input type="number" id="tonCarga" value="120" placeholder="Toneladas">
+            </div>
+            <button class="btn-carga" onclick="operarCarga()">🛬 Autorizar Pouso</button>
+        </div>
+
+        <div class="card-painel zona-perigo">
+            <h3 style="color: var(--accent-red)">⚠️ Zona de Auditoria (Simular Instanciação Genérica)</h3>
+            <button class="btn-fantasma" onclick="operarFantasma()">👻 Tentar Injetar "Voo Genérico" no Sistema</button>
+        </div>
+    </div>
+
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <span>CONSOLES DE LOGS DE SEGURANÇA</span>
+            <span style="cursor:pointer; color:var(--accent-blue)" onclick="limparLogs()">[Limpar]</span>
+        </div>
+        <div id="terminal" class="terminal-log">> Sistema operacional online. Aguardando comandos...<br></div>
+    </div>
+</div>
+
+<script src="SCRIPT.JS" defer></script>
+</body>
+</html>
